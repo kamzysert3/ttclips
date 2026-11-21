@@ -326,7 +326,7 @@ def _add_candidates(new: list[dict]) -> int:
     return len(added)
 
 
-def refresh_streams(platform: str) -> dict:
+def refresh_streams(platform: str = "") -> dict:
     """Discover stream content for every enabled topic.
 
     Allowlisted streamers go straight into the posting queue (capped by each
@@ -423,7 +423,7 @@ def approve_streamer(name: str) -> int:
 
 
 
-def candidates_summary(platform: str, limit: int = 20) -> list[str]:
+def candidates_summary(platform: str = "", limit: int = 20) -> list[str]:
     """Human-readable lines for ``ttclips --stream-candidates``."""
     if platform:
         candidates = [c for c in load_candidates() if c.get("platform") == platform]
